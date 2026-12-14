@@ -847,7 +847,19 @@ p { margin: 0 0 1em; }
   justify-content: center;
   flex-shrink: 0;
 }
-.contact-whatsapp-icon svg { width: 16px; height: 16px; }
+.contact-whatsapp-icon svg { width: 17px; height: 17px; }
+.contact-phone-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-phone-icon svg { width: 15px; height: 15px; display: block; }
 
 /* ── Footer ───────────────────────────────────────────────────────── */
 .site-footer { background: var(--navy-deep); color: rgba(255, 255, 255, 0.78); padding: 64px 0 0; }

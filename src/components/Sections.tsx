@@ -25,6 +25,17 @@ function ToothIcon() {
   );
 }
 
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="phone-icon" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+      />
+    </svg>
+  );
+}
+
 /* ── Trust bar ─────────────────────────────────────────────────────── */
 export function TrustBar() {
   const stats = [
@@ -665,7 +676,10 @@ export function Appointment() {
           </p>
           <div className="appointment-contacts">
             <a className="contact-chip" href={PHONE_LINK}>
-              <span aria-hidden="true">☎</span> Call the clinic
+              <span className="contact-phone-icon" aria-hidden="true">
+                <PhoneIcon />
+              </span>
+              Call the clinic
             </a>
             <a className="contact-chip" href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
               <span className="contact-whatsapp-icon" aria-hidden="true">
