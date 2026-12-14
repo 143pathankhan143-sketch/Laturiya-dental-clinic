@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import Reveal from './Reveal';
 import ScrollRevealText from './ScrollRevealText';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const PHONE_DISPLAY = '+91 73500 48499';
 const PHONE_LINK = 'tel:+917350048499';
@@ -474,7 +475,10 @@ export function Appointment() {
               <span aria-hidden="true">☎</span> Call the clinic
             </a>
             <a className="contact-chip" href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
-              <span aria-hidden="true">💬</span> WhatsApp us
+              <span className="contact-whatsapp-icon" aria-hidden="true">
+                <WhatsAppIcon />
+              </span>
+              WhatsApp us
             </a>
           </div>
         </Reveal>
@@ -530,6 +534,25 @@ export function Appointment() {
             <p className="form-note">
               Submitting opens WhatsApp with your details pre-filled — just press send. Nothing is stored on this page.
             </p>
+            <div className="appointment-whatsapp-row">
+              <a
+                className="appointment-whatsapp-logo"
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Chat with Laturiya Dental Care on WhatsApp"
+                title="WhatsApp par baat karein"
+              >
+                <WhatsAppIcon />
+              </a>
+              <p>
+                <strong>Prefer WhatsApp?</strong>
+                <br />
+                <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
+                  Chat with us directly — {PHONE_DISPLAY}
+                </a>
+              </p>
+            </div>
           </form>
         </Reveal>
       </div>
@@ -579,18 +602,3 @@ export function Footer() {
   );
 }
 
-/* ── Floating WhatsApp ─────────────────────────────────────────────── */
-export function WhatsAppFloat() {
-  return (
-    <a
-      className="whatsapp-float"
-      href={WHATSAPP_LINK}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Chat with Laturiya Dental Care on WhatsApp"
-    >
-      <span aria-hidden="true">💬</span>
-      <span className="whatsapp-float-text">WhatsApp</span>
-    </a>
-  );
-}

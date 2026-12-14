@@ -13,7 +13,6 @@ import {
   Treatments,
   TrustBar,
   Visit,
-  WhatsAppFloat,
 } from './components/Sections';
 
 export default function App() {
@@ -35,7 +34,6 @@ export default function App() {
         <Appointment />
       </main>
       <Footer />
-      <WhatsAppFloat />
     </div>
   );
 }
