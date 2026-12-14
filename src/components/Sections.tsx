@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
 import Reveal from './Reveal';
-import ScrollRevealText from './ScrollRevealText';
 import WhatsAppIcon from './WhatsAppIcon';
 
 const PHONE_DISPLAY = '+91 73500 48499';
@@ -43,20 +42,6 @@ export function TrustBar() {
             <span className="trust-label">{s.label}</span>
           </Reveal>
         ))}
-      </div>
-    </section>
-  );
-}
-
-/* ── Slow scroll-linked statement ──────────────────────────────────── */
-export function Statement() {
-  return (
-    <section className="statement-section">
-      <div className="container">
-        <ScrollRevealText text="For twenty years, Laturiya Dental Care has transformed smiles — and lives — with precise implants, micro endodontics, jaw surgery and smile designing. Because every smile deserves to be confident." />
-        <Reveal>
-          <p className="statement-sub">— Dream Smile is Reality</p>
-        </Reveal>
       </div>
     </section>
   );

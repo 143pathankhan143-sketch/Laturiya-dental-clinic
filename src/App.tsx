@@ -8,7 +8,6 @@ import {
   Footer,
   Results,
   Reviews,
-  Statement,
   Technology,
   Treatments,
   TrustBar,
@@ -22,7 +21,6 @@ export default function App() {
       <main>
         <HeroSequence />
         <TrustBar />
-        <Statement />
         <About />
         <Doctors />
         <Treatments />

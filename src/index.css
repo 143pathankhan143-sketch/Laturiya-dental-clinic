@@ -369,23 +369,6 @@ p { margin: 0 0 1em; }
 }
 .trust-label { display: block; color: var(--muted); font-size: 0.92rem; }
 
-/* ── Scroll-linked statement ──────────────────────────────────────── */
-.statement-section {
-  padding: 115px 0 90px;
-  background: linear-gradient(180deg, #fff, var(--sky-soft));
-  text-align: center;
-}
-.scroll-reveal-text {
-  font-family: var(--serif);
-  font-size: clamp(1.65rem, 3.3vw, 2.55rem);
-  line-height: 1.45;
-  color: var(--navy);
-  max-width: 920px;
-  margin: 0 auto 22px;
-}
-.scroll-reveal-word { display: inline-block; will-change: opacity, transform; }
-.statement-sub { font-family: var(--serif); font-style: italic; color: var(--blue); font-size: 1.15rem; }
-
 /* ── Generic sections ─────────────────────────────────────────────── */
 .section { padding: 96px 0; }
 .eyebrow {
