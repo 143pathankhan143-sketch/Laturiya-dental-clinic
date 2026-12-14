@@ -1,5 +1,5 @@
 import Navbar from './components/Navbar';
-import HeroSequence from './components/HeroSequence';
+import Hero from './components/Hero';
 import {
   About,
   Appointment,
@@ -19,7 +19,7 @@ export default function App() {
     <div id="top" className="site-root">
       <Navbar />
       <main>
-        <HeroSequence />
+        <Hero />
         <TrustBar />
         <About />
         <Doctors />
