@@ -15,7 +15,7 @@ export default function Hero() {
     <section className="hero" aria-label="Laturiya Dental Care — your dream smile is reality">
       <img
         className="hero-bg"
-        src="/images/hero-tooth.jpg"
+        src="images/hero-tooth.jpg"
         alt=""
         aria-hidden="true"
         fetchPriority="high"

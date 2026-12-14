@@ -91,7 +91,7 @@ export function About() {
         </Reveal>
         <Reveal className="about-media">
           <img
-            src="/images/doctors.jpg"
+            src="images/doctors.jpg"
             alt="Dr. Rahul Laturiya and Dr. Shilpa Laturiya at Laturiya Dental Care clinic"
             loading="lazy"
           />
@@ -129,7 +129,7 @@ export function Doctors() {
 
           <Reveal as="article" className="doctor-card">
             <img
-              src="/images/doctor-reception.jpg"
+              src="images/doctor-reception.jpg"
               alt="Dr. Shilpa Laturiya at the Laturiya Dental Care reception"
               loading="lazy"
             />
@@ -214,7 +214,7 @@ const SIGNATURE_SERVICES = [
     text: 'A precise, permanent replacement for missing teeth — natural look, lasting confidence.',
     idealFor: 'Missing tooth or teeth',
     steps: ['Consultation & planning', 'Implant placement', 'Custom crown fitting'],
-    image: '/images/treatment-implant.jpg',
+    image: 'images/treatment-implant.jpg',
     alt: 'AI-generated image of a dental implant with crown on a dark blue background',
     position: 'center center',
   },
@@ -223,7 +223,7 @@ const SIGNATURE_SERVICES = [
     text: 'Specialist dental & maxillofacial care for jaw alignment, function and facial balance.',
     idealFor: 'Jaw alignment & bite issues',
     steps: ['Detailed assessment', 'Personalised surgery plan', 'Healing & follow-up'],
-    image: '/images/treatment-jaw-surgery.jpg',
+    image: 'images/treatment-jaw-surgery.jpg',
     alt: 'AI-generated 3D image of a human jawbone with teeth on a dark blue background',
     position: 'center center',
   },
@@ -232,7 +232,7 @@ const SIGNATURE_SERVICES = [
     text: 'A complete smile makeover planned around your face — because your dream smile is reality.',
     idealFor: 'Chipped, stained or uneven teeth',
     steps: ['Smile analysis', 'Design discussion', 'Treatment & finishing'],
-    image: '/images/treatment-smile-designing.jpg',
+    image: 'images/treatment-smile-designing.jpg',
     alt: 'AI-generated close-up of a beautiful bright smile after smile designing',
     position: 'center 38%',
   },
@@ -241,7 +241,7 @@ const SIGNATURE_SERVICES = [
     text: 'Root canal care under magnification for precise, comfortable and lasting results.',
     idealFor: 'Deep decay or infected teeth',
     steps: ['Magnified canal cleaning', 'Shaping & sealing', 'Protection for the tooth'],
-    image: '/images/treatment-micro-endo.jpg',
+    image: 'images/treatment-micro-endo.jpg',
     alt: 'AI-generated image of a dental operating microscope used for micro endodontics',
     position: '62% center',
   },
@@ -366,7 +366,7 @@ export function Technology() {
         <div className="tech-grid">
           <Reveal as="article" className="tech-card">
             <img
-              src="/images/microscope.jpg"
+              src="images/microscope.jpg"
               alt="Carl Zeiss OPMI ES dental microscope used for micro endodontics"
               loading="lazy"
             />
@@ -387,7 +387,7 @@ export function Technology() {
 
           <Reveal as="article" className="tech-card">
             <img
-              src="/images/rioscan.jpg"
+              src="images/rioscan.jpg"
               alt="RIOscan digital imaging device at Laturiya Dental Care"
               loading="lazy"
             />
@@ -413,19 +413,19 @@ export function Technology() {
 /* ── Results ───────────────────────────────────────────────────────── */
 const RESULTS = [
   {
-    src: '/images/result-implant.jpg',
+    src: 'images/result-implant.jpg',
     alt: 'Dental implant treatment before and after at Laturiya Dental Care',
     title: 'Dental Implants',
     text: 'A missing front tooth restored with precise implant placement — function and natural aesthetics, back.',
   },
   {
-    src: '/images/result-smile-closeup.jpg',
+    src: 'images/result-smile-closeup.jpg',
     alt: 'Broken front tooth repaired — before and after smile close-up',
     title: 'Smile Restoration',
     text: 'A chipped front tooth rebuilt into a healthy, natural-looking smile.',
   },
   {
-    src: '/images/result-designing.jpg',
+    src: 'images/result-designing.jpg',
     alt: 'Smile designing before and after treatment shared by the clinic',
     title: 'Smile Designing',
     text: 'A complete smile transformation, designed around the patient.',
@@ -465,17 +465,17 @@ export function Results() {
 export function ClinicGallery() {
   const photos = [
     {
-      src: '/images/clinic-front.jpg',
+      src: 'images/clinic-front.jpg',
       alt: 'Entrance of Laturiya Dental Care, MG Road, Latur',
       label: 'Visit us on MG Road',
     },
     {
-      src: '/images/kids-treatment.jpg',
+      src: 'images/kids-treatment.jpg',
       alt: 'Doctor treating a young patient at Laturiya Dental Care',
       label: 'Gentle care for kids',
     },
     {
-      src: '/images/logo-wall.jpg',
+      src: 'images/logo-wall.jpg',
       alt: 'Laturiya Dental Care logo wall listing implants, jaw surgery, smile designing and micro endodontics',
       label: 'Our specialities',
     },
@@ -796,7 +796,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <div className="footer-brand">
-            <img src="/images/logo.png" alt="Laturiya Dental Care logo" />
+            <img src="images/logo.png" alt="Laturiya Dental Care logo" />
             <div>
               <strong>Laturiya Dental Care</strong>
               <small>Dream Smile is Reality</small>

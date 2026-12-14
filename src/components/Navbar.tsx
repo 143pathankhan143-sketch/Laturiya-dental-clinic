@@ -52,7 +52,7 @@ export default function Navbar() {
           aria-label="Laturiya Dental Care — home"
           onClick={() => setMenuOpen(false)}
         >
-          <img src="/images/logo.png" alt="Laturiya Dental Care logo" className="nav-logo" />
+          <img src="images/logo.png" alt="Laturiya Dental Care logo" className="nav-logo" />
           <span className="nav-brand-text">
             <strong>Laturiya</strong>
             <small>Dental Care · Latur</small>
