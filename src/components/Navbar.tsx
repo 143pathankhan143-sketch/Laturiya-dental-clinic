@@ -6,6 +6,7 @@ const MENU_ITEMS = [
   { label: 'Doctors', href: '#doctors' },
   { label: 'Treatments', href: '#treatments' },
   { label: 'Results', href: '#results' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Visit Us', href: '#visit' },
 ];
 

@@ -5,6 +5,7 @@ import {
   Appointment,
   ClinicGallery,
   Doctors,
+  Faq,
   Footer,
   Results,
   Reviews,
@@ -12,6 +13,7 @@ import {
   Treatments,
   TrustBar,
   Visit,
+  WhyChooseUs,
 } from './components/Sections';
 
 export default function App() {
@@ -23,11 +25,13 @@ export default function App() {
         <TrustBar />
         <About />
         <Doctors />
+        <WhyChooseUs />
         <Treatments />
         <Technology />
         <Results />
         <ClinicGallery />
         <Reviews />
+        <Faq />
         <Visit />
         <Appointment />
       </main>

@@ -131,6 +131,66 @@ export function Doctors() {
             </p>
           </Reveal>
         </div>
+
+        <Reveal className="doctor-expertise">
+          <strong>Our clinic specialities</strong>
+          <div className="doctor-expertise-chips">
+            <span>Dental Implants</span>
+            <span>Jaw Surgery</span>
+            <span>Smile Designing</span>
+            <span>Micro Endodontics</span>
+          </div>
+          <p>20 years of trusted care on MG Road · Rated 4.9★ by 788 patients on Google</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ── Why choose us ─────────────────────────────────────────────────── */
+export function WhyChooseUs() {
+  const reasons = [
+    {
+      icon: '★',
+      title: 'Most-reviewed in Latur',
+      text: '788 patients have rated us 4.9 stars on Google — the highest review count of any dental clinic in the city.',
+    },
+    {
+      icon: '20',
+      title: '20 years of trusted care',
+      text: 'Two decades of dental & maxillofacial care, right here on MG Road in Latur.',
+    },
+    {
+      icon: 'tooth',
+      title: 'Specialists under one roof',
+      text: 'Implants, jaw surgery, smile designing and micro endodontics — complete care at a single clinic.',
+    },
+    {
+      icon: '◎',
+      title: 'Results you can see',
+      text: 'Real before-and-after cases from our own treatment room, in the Results section below.',
+    },
+  ];
+
+  return (
+    <section id="why-us" className="section why-section">
+      <div className="container">
+        <Reveal className="section-head">
+          <p className="eyebrow">Why Laturiya Dental Care</p>
+          <h2>Why patients across Latur trust us</h2>
+        </Reveal>
+
+        <div className="why-grid">
+          {reasons.map((reason) => (
+            <Reveal as="article" key={reason.title} className="why-card">
+              <div className="why-icon" aria-hidden="true">
+                {reason.icon === 'tooth' ? <ToothIcon /> : <span>{reason.icon}</span>}
+              </div>
+              <h3>{reason.title}</h3>
+              <p>{reason.text}</p>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -141,6 +201,8 @@ const SIGNATURE_SERVICES = [
   {
     title: 'Dental Implants',
     text: 'A precise, permanent replacement for missing teeth — natural look, lasting confidence.',
+    idealFor: 'Missing tooth or teeth',
+    steps: ['Consultation & planning', 'Implant placement', 'Custom crown fitting'],
     image: '/images/treatment-implant.jpg',
     alt: 'AI-generated image of a dental implant with crown on a dark blue background',
     position: 'center center',
@@ -148,6 +210,8 @@ const SIGNATURE_SERVICES = [
   {
     title: 'Jaw Surgery',
     text: 'Specialist dental & maxillofacial care for jaw alignment, function and facial balance.',
+    idealFor: 'Jaw alignment & bite issues',
+    steps: ['Detailed assessment', 'Personalised surgery plan', 'Healing & follow-up'],
     image: '/images/treatment-jaw-surgery.jpg',
     alt: 'AI-generated 3D image of a human jawbone with teeth on a dark blue background',
     position: 'center center',
@@ -155,6 +219,8 @@ const SIGNATURE_SERVICES = [
   {
     title: 'Smile Designing',
     text: 'A complete smile makeover planned around your face — because your dream smile is reality.',
+    idealFor: 'Chipped, stained or uneven teeth',
+    steps: ['Smile analysis', 'Design discussion', 'Treatment & finishing'],
     image: '/images/treatment-smile-designing.jpg',
     alt: 'AI-generated close-up of a beautiful bright smile after smile designing',
     position: 'center 38%',
@@ -162,6 +228,8 @@ const SIGNATURE_SERVICES = [
   {
     title: 'Micro Endodontics',
     text: 'Root canal care under magnification for precise, comfortable and lasting results.',
+    idealFor: 'Deep decay or infected teeth',
+    steps: ['Magnified canal cleaning', 'Shaping & sealing', 'Protection for the tooth'],
     image: '/images/treatment-micro-endo.jpg',
     alt: 'AI-generated image of a dental operating microscope used for micro endodontics',
     position: '62% center',
@@ -244,6 +312,15 @@ export function Treatments() {
                     <ToothIcon />
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
+                    <span className="flip-ideal">Ideal for: {service.idealFor}</span>
+                    <ol className="flip-steps">
+                      {service.steps.map((step, stepIndex) => (
+                        <li key={step}>
+                          <span aria-hidden="true">{stepIndex + 1}</span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
                     <span className="flip-back-badge">Flip back ↺</span>
                   </div>
                 </div>
@@ -289,6 +366,11 @@ export function Technology() {
                 during root canal treatment — so care is precise and
                 predictable.
               </p>
+              <ul className="tech-points">
+                <li>Carl Zeiss OPMI ES</li>
+                <li>Magnified view</li>
+                <li>Precise canal care</li>
+              </ul>
             </div>
           </Reveal>
 
@@ -304,6 +386,11 @@ export function Technology() {
                 Digital scanning helps us plan your treatment accurately and
                 comfortably, with clear images we can show you chairside.
               </p>
+              <ul className="tech-points">
+                <li>Digital imaging</li>
+                <li>Clear chairside visuals</li>
+                <li>Planned treatment</li>
+              </ul>
             </div>
           </Reveal>
         </div>
@@ -425,6 +512,58 @@ export function Reviews() {
   );
 }
 
+/* ── FAQ ───────────────────────────────────────────────────────────── */
+export function Faq() {
+  const faqs = [
+    {
+      q: 'Where is Laturiya Dental Care located?',
+      a: 'We are on the 1st Floor of Rathi Town Center, MG Road — opposite Ambedkar Park and near HDFC Bank, in Sawe Wadi, Latur. You will find the Get Directions button in the Visit section below.',
+    },
+    {
+      q: 'What are the clinic timings?',
+      a: 'We are open Monday to Saturday, 10:30 AM to 6:00 PM. Sundays the clinic is closed — we recommend booking your slot ahead so it is reserved for you.',
+    },
+    {
+      q: 'How do I book an appointment?',
+      a: `Simply call or WhatsApp us on ${PHONE_DISPLAY}, or fill the appointment form below — it opens WhatsApp with your details ready to send. We will confirm your slot on the same chat.`,
+    },
+    {
+      q: 'What treatments do you specialise in?',
+      a: 'Our specialities are dental implants, jaw surgery, smile designing and micro endodontics. We also offer root canal treatment, braces & aligners, teeth whitening, crowns & bridges, dentures, kids dentistry, scaling & cleaning, and tooth extraction.',
+    },
+    {
+      q: 'Is root canal treatment done under a microscope here?',
+      a: 'Yes — micro endodontics is one of our specialities, and our clinic is equipped with a Carl Zeiss OPMI ES operating microscope. Working under magnification helps us treat canals precisely and carefully.',
+    },
+    {
+      q: 'Do you treat children?',
+      a: 'Yes, kids dentistry is part of our care and young patients are treated gently at our clinic. If your child has tooth pain or needs a check-up, book a visit and we will take it from there.',
+    },
+  ];
+
+  return (
+    <section id="faq" className="section faq-section">
+      <div className="container">
+        <Reveal className="section-head">
+          <p className="eyebrow">Common Questions</p>
+          <h2>Questions patients ask us</h2>
+        </Reveal>
+
+        <div className="faq-list">
+          {faqs.map((item) => (
+            <Reveal key={item.q}>
+              <details className="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Visit ─────────────────────────────────────────────────────────── */
 const HOURS: Array<[string, string]> = [
   ['Monday', '10:30 AM – 6:00 PM'],
@@ -485,6 +624,8 @@ export function Visit() {
 export function Appointment() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [age, setAge] = useState('');
+  const [visitTime, setVisitTime] = useState('Any time');
   const [service, setService] = useState('Dental Implants');
   const [date, setDate] = useState('');
   const [note, setNote] = useState('');
@@ -497,6 +638,8 @@ export function Appointment() {
       `Phone: ${phone}`,
       `Treatment: ${service}`,
     ];
+    if (age.trim()) lines.push(`Age: ${age.trim()}`);
+    if (visitTime !== 'Any time') lines.push(`Preferred time: ${visitTime}`);
     if (date) lines.push(`Preferred date: ${date}`);
     if (note.trim()) lines.push(`Note: ${note.trim()}`);
     window.open(`https://wa.me/917350048499?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
@@ -557,6 +700,28 @@ export function Appointment() {
                 inputMode="tel"
               />
             </label>
+            <div className="form-row">
+              <label>
+                Age <span className="optional">(optional)</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="120"
+                  value={age}
+                  onChange={(e) => setAge(e.target.value)}
+                  placeholder="Age"
+                  inputMode="numeric"
+                />
+              </label>
+              <label>
+                Preferred time <span className="optional">(optional)</span>
+                <select value={visitTime} onChange={(e) => setVisitTime(e.target.value)}>
+                  <option>Any time</option>
+                  <option>Morning (10:30 AM – 1 PM)</option>
+                  <option>Afternoon (1 PM – 6 PM)</option>
+                </select>
+              </label>
+            </div>
             <label>
               Treatment
               <select value={service} onChange={(e) => setService(e.target.value)}>
