@@ -799,7 +799,9 @@ export function Footer() {
           <a href="#doctors">Doctors</a>
           <a href="#treatments">Treatments</a>
           <a href="#results">Results</a>
-          <a href="#appointment">Book Appointment</a>
+          <a href="#appointment">Book an Appointment</a>
+          <a href="#faq">FAQ</a>
+          <a href="#visit">Visit Us</a>
         </nav>
         <div>
           <h3>Contact</h3>
