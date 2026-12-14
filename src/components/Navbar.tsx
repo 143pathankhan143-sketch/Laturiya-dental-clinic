@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const MENU_ITEMS: Array<{ label: string; href: string; primary?: boolean }> = [
+const MENU_ITEMS = [
   { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
   { label: 'Doctors', href: '#doctors' },
@@ -8,7 +8,7 @@ const MENU_ITEMS: Array<{ label: string; href: string; primary?: boolean }> = [
   { label: 'Results', href: '#results' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Visit Us', href: '#visit' },
-  { label: 'Book Appointment', href: '#appointment', primary: true },
+  { label: 'Book Appointment', href: '#appointment' },
 ];
 
 export default function Navbar() {
@@ -79,12 +79,7 @@ export default function Navbar() {
       {menuOpen && (
         <nav id="site-menu" className="nav-menu-panel" aria-label="Site menu">
           {MENU_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={item.primary ? 'menu-cta' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
+            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
               {item.label}
             </a>
           ))}
