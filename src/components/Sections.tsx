@@ -141,18 +141,30 @@ const SIGNATURE_SERVICES = [
   {
     title: 'Dental Implants',
     text: 'A precise, permanent replacement for missing teeth — natural look, lasting confidence.',
+    image: '/images/treatment-implant.jpg',
+    alt: 'AI-generated image of a dental implant with crown on a dark blue background',
+    position: 'center center',
   },
   {
     title: 'Jaw Surgery',
     text: 'Specialist dental & maxillofacial care for jaw alignment, function and facial balance.',
+    image: '/images/treatment-jaw-surgery.jpg',
+    alt: 'AI-generated 3D image of a human jawbone with teeth on a dark blue background',
+    position: 'center center',
   },
   {
     title: 'Smile Designing',
     text: 'A complete smile makeover planned around your face — because your dream smile is reality.',
+    image: '/images/treatment-smile-designing.jpg',
+    alt: 'AI-generated close-up of a beautiful bright smile after smile designing',
+    position: 'center 38%',
   },
   {
     title: 'Micro Endodontics',
     text: 'Root canal care under magnification for precise, comfortable and lasting results.',
+    image: '/images/treatment-micro-endo.jpg',
+    alt: 'AI-generated image of a dental operating microscope used for micro endodontics',
+    position: '62% center',
   },
 ];
 
@@ -168,21 +180,74 @@ const MORE_SERVICES = [
 ];
 
 export function Treatments() {
+  const [flipped, setFlipped] = useState<Record<number, boolean>>({});
+
+  const toggleFlip = (index: number) => {
+    setFlipped((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
+
+  // Laptops flip on hover (CSS), so a click there must not stick the card.
+  // On touch devices a tap toggles the flip on — a second tap flips it back.
+  const handleCardClick = (index: number) => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    toggleFlip(index);
+  };
+
   return (
     <section id="treatments" className="section treatments-section">
       <div className="container">
         <Reveal className="section-head">
           <p className="eyebrow">Our Specialities</p>
           <h2>Treatments that transform smiles, transform lives</h2>
+          <p className="flip-tip">
+            Hover over a card to flip it — on mobile, just tap the card.
+          </p>
         </Reveal>
 
         <div className="service-grid">
           {SIGNATURE_SERVICES.map((service, i) => (
-            <Reveal as="article" key={service.title} className="service-card">
-              <span className="service-number">{String(i + 1).padStart(2, '0')}</span>
-              <ToothIcon />
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
+            <Reveal key={service.title} className="flip-card-wrap">
+              <article
+                className={`flip-card${flipped[i] ? ' is-flipped' : ''}`}
+                tabIndex={0}
+                role="button"
+                aria-pressed={!!flipped[i]}
+                aria-label={`${service.title}: flip card for details`}
+                onClick={() => handleCardClick(i)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    toggleFlip(i);
+                  }
+                }}
+              >
+                <div className="flip-inner">
+                  {/* Front: AI-generated treatment image */}
+                  <div className="flip-face flip-front">
+                    <img
+                      src={service.image}
+                      alt={service.alt}
+                      loading="lazy"
+                      style={{ objectPosition: service.position }}
+                    />
+                    <div className="flip-front-label">
+                      <h3>{service.title}</h3>
+                      <span className="flip-badge">Flip ↻</span>
+                    </div>
+                  </div>
+
+                  {/* Back: treatment details */}
+                  <div className="flip-face flip-back">
+                    <span className="service-number" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <ToothIcon />
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
+                    <span className="flip-back-badge">Flip back ↺</span>
+                  </div>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>
